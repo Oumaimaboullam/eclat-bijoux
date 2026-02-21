@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteBase /eclat-bijoux/public/
+
+# Redirect to front controller if file/directory doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]

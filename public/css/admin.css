@@ -1,0 +1,246 @@
+/* ============================================
+   Éclat Bijoux — Admin Dashboard (Beige & Doré)
+   ============================================ */
+
+:root {
+    --gold: #c9a84c;
+    --gold-light: #d4ba6a;
+    --gold-dark: #a8893a;
+    --marron: #8b7355;
+    --marron-clair: #c4ad94;
+    --beige: #f5ebe0;
+    --beige-fonce: #e6d5c3;
+    --blanc: #fdf8f2;
+    --blanc-pur: #ffffff;
+    --text: #5c4033;
+    --text-light: #7a6352;
+    --gris-perle: #e8ddd0;
+    --gris-moyen: #a89484;
+    --font-title: 'Playfair Display', Georgia, serif;
+    --font-body: 'Lato', 'Segoe UI', sans-serif;
+    --sidebar-width: 260px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font-body);
+    background: var(--blanc);
+    color: var(--text);
+    font-size: 0.9rem;
+}
+
+/* ---- Sidebar ---- */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: var(--sidebar-width);
+    background: var(--marron);
+    color: var(--beige);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+.sidebar-brand {
+    padding: 25px 20px 15px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+}
+.sidebar-brand a {
+    color: var(--gold-light);
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    text-decoration: none;
+    display: block;
+}
+.sidebar-brand small {
+    color: var(--beige-fonce);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.sidebar-nav {
+    padding: 15px 0;
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: var(--beige);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    border-left: 3px solid transparent;
+}
+.sidebar-link:hover {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    border-left-color: var(--gold);
+}
+.sidebar-link.active {
+    background: rgba(201,168,76,0.2);
+    color: var(--gold-light);
+    border-left-color: var(--gold);
+    font-weight: 600;
+}
+.sidebar-link i { font-size: 1.1rem; width: 20px; text-align: center; }
+.sidebar-divider { border-color: rgba(255,255,255,0.15); margin: 10px 20px; }
+
+/* ---- Main Content ---- */
+.admin-main {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+.admin-header {
+    background: var(--blanc-pur);
+    padding: 15px 30px;
+    border-bottom: 1px solid var(--gris-perle);
+    display: flex;
+    align-items: center;
+}
+.admin-content {
+    padding: 30px;
+    flex: 1;
+}
+
+/* ---- Stat Cards ---- */
+.stat-card {
+    background: var(--blanc-pur);
+    border: 1px solid var(--gris-perle);
+    padding: 25px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+.stat-card:hover {
+    box-shadow: 0 5px 20px rgba(92,64,51,0.08);
+    transform: translateY(-2px);
+}
+.stat-card .stat-icon {
+    width: 50px; height: 50px;
+    background: var(--beige);
+    color: var(--gold-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    border-radius: 50%;
+}
+.stat-card .stat-value {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+.stat-card .stat-label {
+    color: var(--gris-moyen);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ---- Admin Tables ---- */
+.admin-table {
+    background: var(--blanc-pur);
+    border: 1px solid var(--gris-perle);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.admin-table thead th {
+    background: var(--beige-fonce);
+    color: var(--text);
+    font-family: var(--font-title);
+    font-weight: 500;
+    padding: 12px 15px;
+    border: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+.admin-table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+    border-color: var(--gris-perle);
+}
+.admin-table tbody tr:hover {
+    background: rgba(201,168,76,0.05);
+}
+
+/* ---- Admin Cards ---- */
+.admin-card {
+    background: var(--blanc-pur);
+    border: 1px solid var(--gris-perle);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+}
+.admin-card h5 {
+    font-family: var(--font-title);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--gris-perle);
+    color: var(--text);
+}
+
+/* ---- Buttons ---- */
+.btn-gold {
+    background: var(--gold);
+    color: var(--blanc-pur);
+    border: none;
+    padding: 8px 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+.btn-gold:hover {
+    background: var(--gold-dark);
+    color: var(--blanc-pur);
+}
+
+/* ---- Forms ---- */
+.form-control, .form-select {
+    border-radius: 4px;
+    border: 1px solid var(--gris-perle);
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(201,168,76,0.15);
+}
+.form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+}
+
+/* ---- Product Thumbnail ---- */
+.thumb-sm {
+    width: 50px; height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 991px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+    }
+    .admin-sidebar.show {
+        transform: translateX(0);
+    }
+    .admin-main {
+        margin-left: 0;
+    }
+    .admin-content { padding: 20px; }
+}
